@@ -13,7 +13,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Graphics: `python -X utf8 tools/gfx.py cells|preview` (rows `gfx/labels.tsv`, notes `docs/re/gfx.md`)
 - Saves:    `python -X utf8 tools/debug/make_save.py` (game-written fixtures in `work/saves/`), `python -X utf8 tools/debug/save.py show|edit` (layout: `docs/re/save.md`)
 - Release:  `python -X utf8 tools/release.py` (xdelta patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Sakura Note - Ima ni Tsunagaru Mirai (Japan).nds` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/desmume/desmume-qa/` (DeSmuME QA fork `qa-2`, https://github.com/minhnhattonthat/desmume/releases/download/qa-2/desmume-qa-51b26329-win64.zip; gitignored; run ini in `tools/emu-config/`). Savestates: `work/states/`.
